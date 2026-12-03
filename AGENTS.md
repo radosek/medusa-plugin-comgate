@@ -4,6 +4,8 @@
 
 ## Commands
 
+Use Node.js 22.22 or later for development (the dev dependencies use the latest Medusa). `engines` describes the stores that install the plugin, not the development setup.
+
 ```bash
 bun install
 bun run check     # format:check + lint + typecheck + unit tests (CI runs this)
@@ -26,6 +28,6 @@ COMGATE_MERCHANT=… COMGATE_SECRET=… bun run smoke   # live Comgate test API,
 - Never log or return credentials (`secret`, Basic token, `proxy_key`).
 - Refunds and pre-auth captures retry only when the connection never opened.
 - No runtime dependencies.
-- Documentation (README, CHANGELOG) is written in ASD-STE100 Simplified Technical English: short sentences, active voice, one instruction per sentence.
+- User documentation (README, CHANGELOG) is written in ASD-STE100 Simplified Technical English: short sentences, active voice, one instruction per sentence.
 - Every user-visible change gets a CHANGELOG entry under the next version.
 - Release: branch `release/x.y.z`, PR to `main`, CI green, merge, then `npm publish` from `main`.

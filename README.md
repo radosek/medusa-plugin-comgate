@@ -23,7 +23,7 @@ This plugin is a [Comgate](https://www.comgate.cz/) payment provider for **Medus
 bun add medusa-plugin-comgate
 ```
 
-The plugin supports Medusa 2.x and Node.js 20.19 or later. It is tested with Medusa 2.21.2 (Node.js 20) and Medusa 2.23.2 (Node.js 26).
+The plugin supports Medusa 2.x. Use the Node.js version that your Medusa release requires: Node.js 20.19 or later up to Medusa 2.21, Node.js 22.22 or later from Medusa 2.22. CI tests the plugin with Medusa 2.21.2 on Node.js 20 and with Medusa 2.23.2 on Node.js 26.
 
 ## Configure
 
