@@ -23,6 +23,8 @@ This plugin is a [Comgate](https://www.comgate.cz/) payment provider for **Medus
 bun add medusa-plugin-comgate
 ```
 
+The plugin supports Medusa 2.x and Node.js 20.19 or later. It is tested with Medusa 2.21.2 (Node.js 20) and Medusa 2.23.2 (Node.js 26).
+
 ## Configure
 
 Add the provider to the Payment Module in `medusa-config.ts`:
@@ -161,14 +163,6 @@ url_paid: https://<storefront>/${countryCode}/order/confirmed?refId=<order-id>
 `refId` is the ID of the Medusa payment session. The return page reads it and finds the order. The redirect is never authoritative. Before the storefront shows "paid", it must get the order or payment status again on the server.
 
 > Do **not** select the **Web/Mobile Checkout SDK** checkboxes. This provider uses the hosted redirect flow of Comgate. It does not use the embedded checkout SDKs.
-
-## Configure the webhook
-
-In the Comgate portal, set the **PUSH notification URL** ("Url pro předání výsledku platby") to:
-
-```
-https://<your-backend>/hooks/payment/comgate_comgate
-```
 
 ## Development
 
