@@ -23,3 +23,25 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build
+
+  # Peer deps are `2.x` and engines allow Node 20.19, so older stores must keep
+  # working: run the suite against the oldest tested Medusa on Node 20.
+  compat:
+    name: Medusa 2.21.2 on Node 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20.19"
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Pin the Medusa 2.21.2 dependency set
+        run: >-
+          bun add -d --ignore-scripts
+          @medusajs/admin-sdk@2.21.2 @medusajs/cli@2.21.2 @medusajs/framework@2.21.2
+          @medusajs/medusa@2.21.2 @medusajs/test-utils@2.21.2
+      - run: node --version && bun run test
+      - run: bun run build

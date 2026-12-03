@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.5
 
 - **Package contents.** The package does not include the `dist` folder. Before, an old local `dist` build went into the package (0.2.3). Medusa loads the plugin only from `.medusa/server`.
 - **Scripts.** `build` and `watch` use the Medusa plugin build. The `rimraf` dev dependency is removed.
+- **README.** We removed the duplicate "Configure the webhook" section. A new note gives the supported Medusa and Node.js versions.
+- **Tests.** CI tests the plugin with Medusa 2.23.2 on Node.js 26 and with Medusa 2.21.2 on Node.js 20. The peer dependencies did not change.
 
 ## 0.2.4
 
